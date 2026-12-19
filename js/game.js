@@ -98,7 +98,7 @@ function panS(){$('dfS').innerHTML=S.ps.map((x,i)=>'<div class="pmS'+(i===S.t?' 
 async function lempar(){if(S.busy)return;S.busy=1;const s0=S,p=S.ps[S.t],i=S.t,dd=$('dd');$('lmp').disabled=true;dd.classList.add('putar');await jd(700);if(S!==s0||S.tutup)return;dd.classList.remove('putar');S.d=1+acak(6);dadu(S.d);st('🎲 '+p.nama+' mendapat angka '+S.d+'. Jawab soal untuk bonus +1 langkah.');
  const a=p.pos;p.pos=Math.min(100,a+S.d);await hop(i,a,p.pos);if(S!==s0||S.tutup)return;panS();
  ask(soalMat(),async ok=>{if(ok){p.ben++;const a2=p.pos;if(a2<100){p.pos=a2+1;await hop(i,a2,p.pos);}}let c=p.pos;
-  if(UP[c]&&ok){const t=UP[c];st('🚀 Roket hijau membawamu naik ke petak '+t+'!');await hop(i,c,t);p.pos=t;}else if(DN[c]&&!ok){const t=DN[c];st('🔻 Roket merah menurunkanmu ke petak '+t+'.');await hop(i,c,t);p.pos=t;}
+  if(UP[c]&&ok){const t=UP[c];st('🚀 Roket hijau membawamu naik ke petak '+t+'!');await hop(i,c,t);p.pos=t;}else if(DN[c]&&!ok){const t=DN[c];st('🔻 Roket merah menurunkanmu ke petak '+t+'.');await hop(i,c,t);p.pos=t;}else if(UP[c]){st('🚀 Jawaban salah. Roket hijau tidak berangkat, kamu tetap di petak '+c+'.');}else if(DN[c]){st('✅ Jawaban benar! Roket merah tidak membawamu turun.');}
   if(S!==s0||S.tutup)return;c=p.pos;const o=S.own[c];
   if(o!==undefined&&o!==S.t){p.pt-=5;S.ps[o].pt+=5;st('⚔️ Petak milik '+S.ps[o].nama+': kamu -5 poin.');}else if(o===undefined&&c<100&&!UP[c]&&!DN[c]&&!ST.includes(c)){S.own[c]=S.t;drawS();st('⚔️ Petak '+c+' berhasil kamu klaim!');}
   panS();
@@ -138,8 +138,8 @@ function drawS(){let h='',a='';
 function rollD(n){const F={1:[0,0],6:[0,180],2:[0,-90],5:[0,90],3:[-90,0],4:[90,0]}[n];S.cx=(S.cx||0)+720;S.cy=(S.cy||0)+1080;$('dd').style.transform='rotateX('+(S.cx+F[0])+'deg) rotateY('+(S.cy+F[1])+'deg)';const w=$('dcs');w.classList.remove('lonjak');void w.offsetWidth;w.classList.add('lonjak');}
 async function lempar(){if(S.busy)return;S.busy=1;const s0=S,p=S.ps[S.t],i=S.t;$('lmp').disabled=true;S.d=1+acak(6);st('🎲 Dadu dikocok...');rollD(S.d);await jd(1250);if(S!==s0||S.tutup)return;st('🎲 '+p.nama+' mendapat angka '+S.d+'. Jawab soal untuk bonus +1 langkah.');
  const a=p.pos;p.pos=Math.min(100,a+S.d);await hop(i,a,p.pos);if(S!==s0||S.tutup)return;panS();
- ask(soalMat(),async ok=>{if(ok){p.ben++;const a2=p.pos;if(a2<100){p.pos=a2+1;await hop(i,a2,p.pos);}}let c=p.pos,pesan='';
-  if(UP[c]&&ok){const t=UP[c];st('🚀 Roket hijau membawamu naik ke petak '+t+'!');await hop(i,c,t);p.pos=t;}else if(DN[c]&&!ok){const t=DN[c];st('🔻 Roket merah menurunkanmu ke petak '+t+'.');await hop(i,c,t);p.pos=t;}
+ ask(soalMat(),async ok=>{if(ok){p.ben++;const a2=p.pos;if(a2<100&&!UP[a2]&&!DN[a2]){p.pos=a2+1;await hop(i,a2,p.pos);}}let c=p.pos,pesan='';
+  if(UP[c]&&ok){const t=UP[c];st('🚀 Roket hijau membawamu naik ke petak '+t+'!');await hop(i,c,t);p.pos=t;}else if(DN[c]&&!ok){const t=DN[c];st('🔻 Roket merah menurunkanmu ke petak '+t+'.');await hop(i,c,t);p.pos=t;}else if(UP[c]){st('🚀 Jawaban salah. Roket hijau tidak berangkat, kamu tetap di petak '+c+'.');}else if(DN[c]){st('✅ Jawaban benar! Roket merah tidak membawamu turun.');}
   if(S!==s0||S.tutup)return;c=p.pos;const o=S.own[c];
   if(CL.includes(c)){if(o===undefined){S.own[c]=S.t;drawS();st('⚔️ Kotak '+c+' berhasil kamu klaim! Warnanya berubah menjadi warna bidakmu.');}else if(o!==S.t){p.pt-=5;S.ps[o].pt+=5;st('⚔️ Kotak '+c+' milik '+S.ps[o].nama+'! Poinmu -5, poin '+S.ps[o].nama+' +5.');}else st('⚔️ Ini kotak milikmu sendiri.');}
   panS();
@@ -704,3 +704,27 @@ AT[1]+='|🍒 ceri|🥝 kiwi|🍈 melon|🥒 timun|🍄 jamur|🥜 kacang|🍠 u
 AT[2]+='|🧸 boneka|🎹 piano|🥁 drum|📷 kamera|⌚ arloji|🔨 palu|✂️ gunting|🧲 magnet|🔦 senter|📺 televisi|🚌 bus|🚁 helikopter|🚂 kereta|🎺 terompet|📎 klip';
 })();
 /* ===== AKHIR BLOK: BANK_SOAL_TAMBAHAN ===== */
+
+/* ===== PERBAIKAN LUAR ANGKASA: bidak start di luar papan, roket diam di titik awal jalurnya dan membawa bidak naik/turun dengan animasi ===== */
+ttk=function(n){if(n<=0)return[-45,950];n=Math.max(n,1);const r=Math.floor((n-1)/10),c=(n-1)%10;return[(r%2?9-c:c)*100+50,950-r*100];};
+rkS=function(a,b,c){const p=ttk(a),q=ttk(b),ang=Math.atan2(q[0]-p[0],p[1]-q[1])*180/Math.PI;
+ return '<g><line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="22" stroke-linecap="round" opacity=".6" filter="url(#glw)"/><line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#fff" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".9"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="16" fill="none" stroke="'+c+'" stroke-width="3" stroke-dasharray="5 5" opacity=".8"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="22" fill="none" stroke="'+c+'" stroke-width="4" opacity=".9"/><g id="rk'+a+'"><g transform="translate('+p[0]+' '+p[1]+') rotate('+ang+') translate(-23 -46)"><use href="#s-rk2" width="46" height="92" style="color:'+c+'"/></g></g></g>';};
+const _bgS0=bgS;bgS=function(){_bgS0();$('bgS').insertAdjacentHTML('afterbegin','<rect x="-90" y="0" width="90" height="1000" fill="#0b1230"/><text x="-45" y="906" font-size="22" font-weight="800" text-anchor="middle" fill="#fde047" stroke="#020617" stroke-width="5" paint-order="stroke">START</text>');};
+const _hopLama=hop;
+hop=async function(i,a,b){
+ if(b>a&&b-a<=7)return _hopLama(i,a,b);
+ const s0=S,p=ttk(a),q=ttk(b),g=document.getElementById('rk'+a),G0=GS[i];
+ const taruh=(x,y,r)=>{if(S!==s0||!S.pw)return;tp(i,x-G0[0],y-G0[1],0,r||0,0);};
+ if(!g)return _hopLama(i,a,b);
+ /* 1) bidak naik ke roket, roket bergetar bersiap */
+ await tw(380,u=>{if(S!==s0)return;taruh(p[0],p[1]+0*u,0);g.setAttribute('transform','translate('+(Math.sin(u*40)*3)+' 0)');});
+ /* 2) roket membawa bidak menyusuri jalurnya */
+ await tw(1900,u=>{if(S!==s0)return;const x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u;g.setAttribute('transform','translate('+(x-p[0])+' '+(y-p[1])+')');taruh(x,y,Math.sin(u*30)*2);});
+ if(S!==s0)return;
+ /* 3) bidak turun di petak tujuan, roket kembali ke titik awalnya */
+ await tw(250,u=>{if(S!==s0)return;g.style.opacity=String(1-u);});
+ g.setAttribute('transform','');
+ tp(i,q[0],q[1],0,0,.16);await jd(120);if(S!==s0)return;tp(i,q[0],q[1]);
+ g.style.transition='opacity .4s';g.style.opacity='1';
+};
+const _sh3=sheeva;sheeva=function(){const first=!S.sv;_sh3();if(first){const sv=$('papanS');if(sv)sv.setAttribute('viewBox','-90 0 1090 1000');}};G.sheeva.khusus=sheeva;

@@ -105,3 +105,6 @@ main::-webkit-scrollbar{display:none;width:0;height:0}
 .ln .vh{left:calc((100% - 9cqw) * var(--x) / 100)}
 .rc .rbar{display:none}
 /* ===== AKHIR BLOK: CSS_LAYAR_PAS ===== */
+
+/* papan Luar Angkasa memiliki area start di sebelah kiri (viewBox -90..1000) */
+.pS,body.bermain #jalur.sp .pS{aspect-ratio:1090/1000}
