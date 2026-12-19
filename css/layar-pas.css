@@ -51,7 +51,7 @@ body.bermain #jalur.sp .leg{display:none}
 body.bermain #jalur.sp .sdk{max-height:100%;overflow:hidden;gap:6px;padding:6px;justify-content:flex-start}
 @media(max-height:560px){
  body.bermain #jalur.sp .sbx{grid-template-columns:minmax(0,1fr) 150px}
- body.bermain #jalur.sp .dcs{display:none}
+ body.bermain #jalur.sp .dcs{display:block;flex:none;transform:scale(.62);margin:-12px 0}
  body.bermain #jalur.sp .rul{display:none}
 }
 
