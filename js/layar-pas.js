@@ -38,8 +38,25 @@ function pas(){
  const m=$$('main'),j=$$('jalur'),K=$$('kls');
  const ada=!!(K&&j.contains(K));
  m.classList.toggle('adaKls',ada);m.classList.toggle('tanpaKls',!ada);
- if(!ada)return;
+ if(!ada){pasPapan(j);return;}
  pasPanggung(j,K);pasPanel(K);
+}
+
+/* sheeva (Luar Angkasa) dan catur: papan dihitung dari ruang yang tersedia agar pas di tengah layar */
+const POT=matchMedia('(max-aspect-ratio:10/11) and (max-width:700px)');
+function pasPapan(j){
+ const pw=j.querySelector('.pwrap'),sbx=j.querySelector('.sbx'),sv=j.querySelector('svg.chs');
+ if(pw&&sbx){
+  if(POT.matches){pw.style.width='';return;}
+  const sdk=sbx.querySelector('.sdk'),sw=sdk?sdk.offsetWidth:172,aw=sbx.clientWidth,ah=sbx.clientHeight;
+  const w=Math.floor(Math.min(ah*1.09,aw-sw-14));if(w>120)pw.style.width=w+'px';
+ }
+ if(sv&&j.classList.contains('ch')){
+  if(POT.matches){sv.style.width='';sv.style.height='';sv.style.maxWidth='';return;}
+  const cs=getComputedStyle(j),aw=j.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=j.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const z=Math.floor(Math.min(ah,aw-2*Math.max(150,aw*.2)-20));
+  if(z>120){sv.style.width=z+'px';sv.style.height=z+'px';sv.style.maxWidth='none';sv.style.maxHeight='none';}
+ }
 }
 function pasPanggung(j,K){
  K.style.width='';

@@ -108,3 +108,62 @@ main::-webkit-scrollbar{display:none;width:0;height:0}
 
 /* papan Luar Angkasa memiliki area start di sebelah kiri (viewBox -90..1000) */
 .pS,body.bermain #jalur.sp .pS{aspect-ratio:1090/1000}
+
+/* ===== Luar Angkasa & Catur: halaman fokus ke permainan, tepat di tengah layar ===== */
+body.bermain #main.tanpaKls .kartu{display:flex;flex-direction:column}
+body.bermain #main.tanpaKls .soalbox{flex:none;grid-column:auto;grid-row:auto;align-self:auto;margin:0;padding:0 6px;overflow:visible}
+body.bermain #main.tanpaKls #info{margin:0;text-align:center;font-size:clamp(11px,2vh,14px);line-height:1.25;font-weight:700;color:#334155}
+body.bermain #main.tanpaKls #soal:empty,body.bermain #main.tanpaKls #opsi:empty{display:none}
+/* Luar Angkasa (landscape/PC/IFP): papan + panel dadu sebagai satu kelompok di tengah */
+body.bermain #jalur.sp .sbx{display:flex;justify-content:center;align-items:center;gap:14px}
+body.bermain #jalur.sp .sbx>div:first-child{flex:none;height:auto;width:auto}
+body.bermain #jalur.sp .pwrap{width:auto}
+body.bermain #jalur.sp .sdk{flex:none;width:172px;align-self:center}
+@media(max-height:560px){body.bermain #jalur.sp .sdk{width:150px}}
+/* Catur: soal muncul di sisi pemain (Putih kiri, Hitam kanan) */
+body.bermain #jalur.ch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:stretch;gap:10px;padding:4px 8px}
+body.bermain #jalur.ch>svg.chs{flex:none;grid-column:2;grid-row:1;aspect-ratio:1;margin:0}
+.cps{display:flex;flex-direction:column;gap:8px;min-width:0;max-height:100%;grid-row:1}
+.cpL{grid-column:1}.cpR{grid-column:3}
+.cph{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid #cbd5e1;border-radius:14px;padding:6px 10px;color:#0f172a;font-size:clamp(13px,2.4vh,18px);line-height:1.15}
+.cph.on{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}
+.cph b{display:block;overflow-wrap:anywhere}.cph small{font-size:.8em;color:#64748b;font-weight:700}
+.cpi{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #94a3b8}
+.cpq{background:#fffffff4;border:4px solid #fbbf24;border-radius:18px;padding:10px;text-align:center;color:#0f172a;box-shadow:0 6px 18px #0006;overflow-y:auto;max-height:100%}
+.cpq[hidden]{display:none}
+.cpq .qt{font-size:clamp(11px,2vh,13px);font-weight:800;color:#b45309}
+.cpq .qq{font-size:clamp(14px,3vh,22px);font-weight:800;line-height:1.25;margin:4px 0 8px;overflow-wrap:anywhere}
+.cpq .qo{display:grid;grid-template-columns:1fr;gap:6px}
+.cpq .qo button{font-size:clamp(14px,2.8vh,20px);min-height:40px;overflow-wrap:anywhere}
+@media(max-aspect-ratio:10/11) and (max-width:700px){
+ body.bermain #jalur.ch{grid-template-columns:1fr 1fr;align-content:start;overflow-y:auto;gap:8px}
+ body.bermain #jalur.ch>svg.chs{grid-column:1/-1;grid-row:1;width:100%;height:auto;max-width:100%;max-height:none}
+ .cps{display:contents}
+ .cph{grid-row:2;min-width:0}.cpL .cph{grid-column:1}.cpR .cph{grid-column:2}
+ .cpq{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,520px);max-height:86dvh;z-index:70;box-shadow:0 0 0 100vmax #0009,0 10px 30px #000a}
+ .cpq .qq{font-size:clamp(16px,4.2vw,24px)}
+}
+
+/* Luar Angkasa HP tegak: papan di atas, panel dadu di bawah */
+@media(max-aspect-ratio:10/11) and (max-width:700px){
+ body.bermain #jalur.sp .sbx{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px}
+ body.bermain #jalur.sp .sbx>div:first-child{width:100%}
+ body.bermain #jalur.sp .pwrap{width:100%}
+ body.bermain #jalur.sp .sdk{width:auto;align-self:stretch}
+}
+/* catur: panel tidak boleh lebih tinggi dari papan */
+body.bermain #jalur.ch{grid-template-rows:minmax(0,1fr)}
+.cps{height:100%;justify-content:center;overflow:hidden;min-height:0}
+.cpq{flex:0 1 auto;min-height:0}
+@media(max-height:560px){
+ .cph{padding:4px 8px;gap:6px}.cpi{width:16px;height:16px}
+ .cpq{padding:6px}
+ .cpq .qo{grid-template-columns:1fr 1fr;gap:5px}
+ .cpq .qo button{min-height:34px;padding:4px;font-size:13px}
+ .cpq .qq{font-size:14px;margin:2px 0 6px}
+}
+@media(max-aspect-ratio:10/11) and (max-width:700px){
+ body.bermain #jalur.ch{grid-template-rows:none}
+ .cps{height:auto;overflow:visible}
+}
+@media(max-aspect-ratio:10/11) and (max-width:700px){body.bermain #jalur.sp .spt{font-size:18px;line-height:1.05}body.bermain #jalur.sp .spt b{font-size:22px}}
